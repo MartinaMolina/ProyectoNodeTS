@@ -9,5 +9,10 @@ class Articulo {
         this.precio = precio;
         this.unidadMedida = unidadMedida;
     }
+    pushDetalleFactura(detalleFactura) {
+        if (!this.detalles)
+            this.detalles = [];
+        this.detalles.push(detalleFactura);
+    }
 }
 exports.Articulo = Articulo;

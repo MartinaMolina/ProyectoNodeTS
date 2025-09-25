@@ -13,6 +13,11 @@ export class Cliente {
         this.cuit = cuit;
     }
 
+    pushFactura(factura: Factura){
+        this.facturas.push(factura);
+        factura.Cliente = this;
+    }
+
     totalFacturadoXTipoPago(tipoPago?: string): number {
 
     const tiposValidos = ["E", "TD", "TC", "CC", "TR"];

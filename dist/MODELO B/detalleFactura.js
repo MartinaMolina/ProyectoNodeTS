@@ -6,6 +6,10 @@ class DetalleFactura {
         this.subtotal = 0;
         this.articulo = articulo;
         this.cantidad = cantidad;
+        articulo.pushDetalleFactura(this);
+    }
+    set Factura(factura) {
+        this.factura = factura;
     }
     calcularSubTotal() {
         this.subtotal = this.articulo.precio * this.cantidad;

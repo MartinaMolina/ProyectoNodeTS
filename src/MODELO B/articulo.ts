@@ -14,4 +14,9 @@ export class Articulo {
         this.precio = precio;
         this.unidadMedida = unidadMedida;
     }
+
+    pushDetalleFactura(detalleFactura: DetalleFactura){
+        if (!this.detalles) this.detalles = [];
+        this.detalles.push(detalleFactura);
+    }
 }

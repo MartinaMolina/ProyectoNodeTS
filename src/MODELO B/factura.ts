@@ -7,8 +7,8 @@ export class Factura {
     numero: number;
     recargo: number = 0;
     tipoPago: string;
-    totalItems: number = 0;
-    totalFinal: number = 0;
+    totalItems?: number;
+    totalFinal?: number;
     fecha: Date;
     cliente: Cliente;
     detalles: DetalleFactura[] = [];
@@ -37,6 +37,15 @@ export class Factura {
                 throw new Error("Tipo de pago inválido");
         }
     }
+
+    set Cliente(cliente: Cliente) {
+        this.cliente = cliente;
+    }
+
+    pushDetalleFactura(detalleFactura: DetalleFactura){
+        this.detalles.push(detalleFactura);
+        detalleFactura.Factura = this;
+    }
 
     calcularTotalItems(): number {
         

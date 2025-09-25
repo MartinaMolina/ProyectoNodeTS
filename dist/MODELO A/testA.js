@@ -6,7 +6,7 @@ const hojaRuta_1 = require("./hojaRuta");
 const detalle_1 = require("./detalle");
 class TestA {
     static ejecutarTestA() {
-        console.log("===== TEST A =====");
+        let output = "===== TEST A =====\n";
         const vehiculo = new vehiculo_1.Vehiculo("ABC123", "Toyota", "2016");
         const hojaRuta1 = new hojaRuta_1.HojaRuta(new Date(2025, 10, 10), 1);
         hojaRuta1.detalles.push(new detalle_1.Detalle(1000, 1100, 10, 15, 20, 30));
@@ -21,13 +21,14 @@ class TestA {
         hojaRuta3.detalles.push(new detalle_1.Detalle(3150, 3300, 10, 15, 20, 30));
         hojaRuta3.detalles.push(new detalle_1.Detalle(3300, 3500, 10, 15, 20, 30));
         vehiculo.hojasRutas.push(hojaRuta1, hojaRuta2, hojaRuta3);
-        console.log("Total kms hoja de ruta n° 1:", hojaRuta1.calcularTotalKilometros());
-        console.log("Total kms hoja de ruta n° 2:", hojaRuta2.calcularTotalKilometros());
-        console.log("Total kms hoja de ruta n° 3:", hojaRuta3.calcularTotalKilometros());
+        output += `Total kms hoja de ruta n° 1: ${hojaRuta1.calcularTotalKilometros()}\n`;
+        output += `Total kms hoja de ruta n° 2: ${hojaRuta2.calcularTotalKilometros()}\n`;
+        output += `Total kms hoja de ruta n° 3: ${hojaRuta3.calcularTotalKilometros()}\n`;
         const totalEnero = vehiculo.calcularTotalKilometrosRecorridos(new Date(2025, 1, 1), new Date(2025, 1, 31));
-        console.log("Total kms recorridos en enero 2025:", totalEnero);
+        output += `Total kms recorridos en enero 2025: ${totalEnero}\n`;
         const totalTodo = vehiculo.calcularTotalKilometrosRecorridos(new Date(2025, 1, 1), new Date(2025, 12, 31));
-        console.log("Total kms recorridos en todo 2025:", totalTodo);
+        output += `Total kms recorridos en todo 2025: ${totalTodo}\n`;
+        return output;
     }
 }
 exports.TestA = TestA;

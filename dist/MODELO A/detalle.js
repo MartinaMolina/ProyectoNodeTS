@@ -10,6 +10,9 @@ class Detalle {
         this.minutoSalida = minutoSalida;
         this.minutoRegreso = minutoRegreso;
     }
+    set HojaRuta(hojaRuta) {
+        this.hojaRuta = hojaRuta;
+    }
     calcularKilometros() {
         return this.kmRegreso - this.kmSalida;
     }

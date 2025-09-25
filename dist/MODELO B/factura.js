@@ -4,8 +4,6 @@ exports.Factura = void 0;
 class Factura {
     constructor(letra, numero, cliente, tipoPago, fecha) {
         this.recargo = 0;
-        this.totalItems = 0;
-        this.totalFinal = 0;
         this.detalles = [];
         this.letra = letra;
         this.cliente = cliente;
@@ -28,6 +26,13 @@ class Factura {
             default:
                 throw new Error("Tipo de pago inválido");
         }
+    }
+    set Cliente(cliente) {
+        this.cliente = cliente;
+    }
+    pushDetalleFactura(detalleFactura) {
+        this.detalles.push(detalleFactura);
+        detalleFactura.Factura = this;
     }
     calcularTotalItems() {
         let total = 0;

@@ -7,6 +7,15 @@ class HojaRuta {
         this.fecha = fecha;
         this.numero = numero;
     }
+    set Vehiculo(vehiculo) {
+        this.Vehiculo = vehiculo;
+    }
+    pushDetalle(detalle) {
+        if (!this.detalles)
+            this.detalles = [];
+        this.detalles.push(detalle);
+        detalle.HojaRuta = this;
+    }
     calcularTotalKilometros() {
         let total = 0;
         for (const d of this.detalles) {

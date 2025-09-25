@@ -8,6 +8,10 @@ class Cliente {
         this.razonSocial = razonSocial;
         this.cuit = cuit;
     }
+    pushFactura(factura) {
+        this.facturas.push(factura);
+        factura.Cliente = this;
+    }
     totalFacturadoXTipoPago(tipoPago) {
         const tiposValidos = ["E", "TD", "TC", "CC", "TR"];
         let total = 0;
